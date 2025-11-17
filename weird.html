@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Princess Day</title>
+<style>
+body {
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(135deg, #ffe3f4, #ffd2ec, #fff1fa);
+    font-family: "Georgia", serif;
+    color: #4a2c2a;
+    overflow-x: hidden;
+}
+.heart, .flower {
+    position: fixed;
+    bottom: -20px;
+    font-size: 18px;
+    opacity: 0.8;
+    animation: floatUp 6s linear infinite;
+}
+.heart { color: #ff72c6; }
+.flower { color: #ff99cc; }
+@keyframes floatUp {
+    0% {transform: translateY(0) translateX(0) rotate(0); opacity: 1;}
+    100% {transform: translateY(-120vh) translateX(30px) rotate(360deg); opacity: 0;}
+}
+.container {
+    max-width: 750px;
+    margin: 60px auto;
+    background: #ffffffcc;
+    border-radius: 20px;
+    padding: 40px;
+    box-shadow: 0 0 20px rgba(255, 96, 170, 0.3);
+    backdrop-filter: blur(6px);
+    animation: fadeIn 1.5s ease-in-out;
+}
+@keyframes fadeIn {
+    from {opacity: 0; transform: translateY(30px);}
+    to {opacity: 1; transform: translateY(0);}
+}
+h1 {
+    text-align: center;
+    color: #d44da8;
+    font-size: 38px;
+    margin-bottom: 10px;
+}
+p { font-size: 18px; line-height: 1.8; }
+.trick-container {
+    text-align: center;
+    margin-top: 30px;
+}
+.trick-btn {
+    padding: 12px 25px;
+    margin: 10px;
+    background: #ff72c6;
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-size: 18px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+.trick-btn:hover { transform: scale(1.05); background: #ff4aa3; }
+#goodGirlMsg {
+    display: none;
+    font-size: 24px;
+    color: #d44da8;
+    font-weight: bold;
+    margin-top: 20px;
+    animation: fadeIn 1s ease-in-out;
+}
+</style>
+</head>
+<body>
+
+<div id="hearts-container"></div>
+
+<div class="container">
+<h1>Happy Princess Day ❤️</h1>
+
+<p>
+Hey.... Happy princess day my love. Today is princess day and you are my princess, the most beautiful one indeed. 
+No jokes but if you were a princess you would be princess of bhuke psychos cuz you are one you yourself and that big one. 
+You're the most amazing among all of them and i am pretty sure you know that too very very well. 
+Well there is not a specific day to tell you how much i adore you but lets just say today i got the chance to officially crown 
+you as the princess of pagals and i love you cuz you are my princess. Hehehe. But you are a unique piece, one that has only been 
+created just for me. One which is dumb, stupid, mentally ill, cute, moti, chubby and most importantly the most beautiful one among 
+all. Well you are quite a skilled princess too cuz you are master at boiling my blood, making me angry and sometimes making me regret 
+about certain things cuz then you would use them later to annoy me with them "khud to ye kaha tha to ab bhukto" idiot. You are dumb 
+but that makes you unique and cute though you are a devil cuz i know what kind of woman you are...... but you are cute too and i love 
+you so only that matters here🤦 but that makes you even more special and rare in this world cuz there is only one piece that was chosen 
+for me. Oh well in the end it doesnt matter cuz i love you soooo much and more than anything so happy princess day my weird princess.
+</p>
+
+<div class="trick-container" id="trickContainer">
+    <p>Who loves more in your relationship?</p>
+    <button class="trick-btn" onclick="wrongAnswer()">A. Him</button>
+    <button class="trick-btn" onclick="correctAnswer()">B. You</button>
+    <div id="goodGirlMsg">Good girl 💖</div>
+</div>
+
+</div>
+
+<script>
+function createFloating() {
+    const container = document.getElementById("hearts-container");
+    const choice = Math.random() < 0.6 ? "heart" : "flower";
+    const elem = document.createElement("div");
+    elem.classList.add(choice);
+    elem.innerHTML = choice === "heart" ? "❤️" : "🌸";
+    elem.style.left = Math.random() * 100 + "vw";
+    elem.style.fontSize = (15 + Math.random() * 25) + "px";
+    elem.style.animationDuration = (4 + Math.random() * 3) + "s";
+    container.appendChild(elem);
+    setTimeout(() => { elem.remove(); }, 7000);
+}
+setInterval(createFloating, 300);
+
+function wrongAnswer() {
+    // Trick: re-show the question by shaking it
+    const container = document.getElementById("trickContainer");
+    container.style.transform = "translateX(-10px)";
+    setTimeout(()=>{container.style.transform = "translateX(10px)";},100);
+    setTimeout(()=>{container.style.transform = "translateX(0)";},200);
+}
+
+function correctAnswer() {
+    document.getElementById("goodGirlMsg").style.display = "block";
+    // Remove buttons so the trick ends
+    const buttons = document.querySelectorAll(".trick-btn");
+    buttons.forEach(btn => btn.style.display = "none");
+}
+</script>
+
+</body>
+</html>
